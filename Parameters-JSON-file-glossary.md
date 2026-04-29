@@ -1,141 +1,140 @@
-# Liste des cles JSON lues par `ParametersManager`
+# List of JSON parameters used in VIABLAB to control execution of a program
 
-Source analysee : `src/ParametersManager.cpp`
 
-## Racines
+## Root sections
 
-- `GRID_PARAMETERS` : regroupe les parametres relatifs a la grille d'etat
-- `SYSTEM_PARAMETERS`: regroupe les parametres relatifs au systeme dynamique
-- `ALGORITHM_PARAMETERS`: regroupe les parametres relatifs a l'algorithme de calcul 
-- `CONTROL_PARAMETERS`: regroupe les parametres relatifs au controle
-- `TRAJECTORY_PARAMETERS` : regroupe les parametres relatifs aux trajectoires
-- `MODEL_PARAMETERS`: regroupe les parametres relatifs au modele dynamique, avec des cles dynamiques ( choisies par l'utilisateur)
+- `GRID_PARAMETERS` : groups parameters related to the state grid
+- `SYSTEM_PARAMETERS`: groups parameters related to the dynamical system
+- `ALGORITHM_PARAMETERS`: groups parameters related to the computation algorithm
+- `CONTROL_PARAMETERS`: groups parameters related to control
+- `TRAJECTORY_PARAMETERS` : groups parameters related to trajectories
+- `MODEL_PARAMETERS`: groups parameters related to the dynamical model, with dynamic keys (chosen by the user)
 
 ## `GRID_PARAMETERS`
 
-- `OUTPUT_FILE_PREFIX` : prefixe des fichiers de sortie
-- `GRID_METHOD`: methode de construction de la grille d'etat, parmi les suivantes:
-  - `BS` : fonction caractétristique 
-  - `MM` : Micro-Macro ( représentation de l'ensemble par fonction valeur)
-  - `HBS` : Hybrid BS (representation de l'ensemble par fonction caractéritique, avec une partie continue et une partie discrete)
-  - `HMM` : Hybrid MM (representation de l'ensemble par fonction valeur, avec une partie continue et une partie discrete)
-- `STATE_DIMENSION` : dimension de l'espace d'etat
-- `STATE_MAX_VALUES` : valeurs maximales de chaque dimension de l'espace d'etat
-- `STATE_MIN_VALUES` : valeurs minimales de chaque dimension de l'espace d'etat
-- `STATE_GRID_POINTS` : nombre de points de grille par dimension de l'espace d'etat
-- `STATE_PERIODIC` : liste de booleens indiquant si chaque dimension de l'espace d'etat est periodique ou non
-- `GRID_MAIN_DIR` : direction principale de la grille, un entier entre 0 et n-1. Uniquement pour les grilles de type BS et HBS
-- `SLICE_DIRECTIONS` : liste d'entiers indiquant les directions de coupe pour la sauvegarde d'une coupe : 1: direction fixée, 0: direction libre dans la coupe. 
-- `SLICE_LEVELS` : liste d'entiers indiquant les niveaux de coupe pour la sauvegarde d'une coupe. 
-- `SLICE_LEVELS_DISCRETE` : liste d'entiers indiquant les niveaux de coupe pour la partie discrete de la grille, uniquement pour les systemes DD
-- `LOWER_LIMIT_IS_NOT_CONSTRAINT` : liste de booleens indiquant si les limites inferieures de chaque dimension de l'espace d'etat sont des contraintes ou non. true signifie que le dépassement de la limite inférieure est autorisé. 
-- `UPPER_LIMIT_IS_NOT_CONSTRAINT` : liste de booleens indiquant si les limites superieures de chaque dimension de l'espace d'etat sont des contraintes ou non. true signifie que le dépassement de la limite supérieure est autorisé.
-- `HYBRID_CONTINUOUS_SUBGRID` : pour les systèmes hybrides uniquement. regroupe les parametres relatifs a la partie continue de la grille d'etat
-- `HYBRID_DISCRETE_SUBGRID` : pour les systèmes hybrides uniquement. regroupe les parametres relatifs a la partie discrete de la grille d'etat
+- `OUTPUT_FILE_PREFIX` : prefix for output files
+- `GRID_METHOD`: method for constructing the state grid, among the following:
+  - `BS` : characteristic function
+  - `MM` : Micro-Macro (representation of the set by value function)
+  - `HBS` : Hybrid BS (representation of the set by characteristic function, with a continuous and a discrete part)
+  - `HMM` : Hybrid MM (representation of the set by value function, with a continuous and a discrete part)
+- `STATE_DIMENSION` : dimension of the state space
+- `STATE_MAX_VALUES` : maximum values for each dimension of the state space
+- `STATE_MIN_VALUES` : minimum values for each dimension of the state space
+- `STATE_GRID_POINTS` : number of grid points per dimension of the state space
+- `STATE_PERIODIC` : list of booleans indicating whether each dimension of the state space is periodic or not
+- `GRID_MAIN_DIR` : main direction of the grid, an integer between 0 and n-1. Only for BS and HBS type grids
+- `SLICE_DIRECTIONS` : list of integers indicating slice directions for saving a slice: 1: fixed direction, 0: free direction in the slice
+- `SLICE_LEVELS` : list of integers indicating slice levels for saving a slice
+- `SLICE_LEVELS_DISCRETE` : list of integers indicating slice levels for the discrete part of the grid, only for DD systems
+- `LOWER_LIMIT_IS_NOT_CONSTRAINT` : list of booleans indicating whether the lower limits of each dimension of the state space are constraints or not. true means that exceeding the lower limit is allowed
+- `UPPER_LIMIT_IS_NOT_CONSTRAINT` : list of booleans indicating whether the upper limits of each dimension of the state space are constraints or not. true means that exceeding the upper limit is allowed
+- `HYBRID_CONTINUOUS_SUBGRID` : for hybrid systems only. groups the parameters related to the continuous part of the state grid
+- `HYBRID_DISCRETE_SUBGRID` : for hybrid systems only. groups the parameters related to the discrete part of the state grid
 
 ### `GRID_PARAMETERS.HYBRID_CONTINUOUS_SUBGRID`
 
-- `STATE_DIMENSION` : dimension de la partie continue de l'espace d'etat
-- `GRID_MAIN_DIR` : direction principale de la partie continue de la grille, un entier entre 0 et n-1. Uniquement pour les grilles de type HBS
-- `STATE_MAX_VALUES` : valeurs maximales de chaque dimension de la partie continue de l'espace d'etat
-- `STATE_MIN_VALUES` : valeurs minimales de chaque dimension de la partie continue de l'espace d'etat
-- `UPPER_LIMIT_IS_NOT_CONSTRAINT` : liste de booleens indiquant si les limites superieures de chaque dimension de la partie continue de l'espace d'etat sont des contraintes ou non. true signifie que le dépassement de la limite supérieure est autorisé.
-- `LOWER_LIMIT_IS_NOT_CONSTRAINT` : liste de booleens indiquant si les limites inferieures de chaque dimension de la partie continue de l'espace d'etat sont des contraintes ou non. true signifie que le dépassement de la limite inférieure est autorisé.
-- `SLICE_LEVELS` : liste d'entiers indiquant les niveaux de coupe pour la partie continue de la grille, uniquement pour les systemes hybrides
-- `SLICE_DIRECTIONS` : liste d'entiers indiquant les directions de coupe pour la partie continue de la grille, uniquement pour les systemes hybrides : 1: direction fixée, 0: direction libre dans la coupe.
-- `STATE_PERIODIC` : liste de booleens indiquant si chaque dimension de la partie continue de l'espace d'etat est periodique ou non, uniquement pour les systemes hybrides
-- `STATE_GRID_POINTS` : nombre de points de grille par dimension de la partie continue de l'espace d'etat, uniquement pour les systemes hybrides
+- `STATE_DIMENSION` : dimension of the continuous part of the state space
+- `GRID_MAIN_DIR` : main direction of the continuous part of the grid, an integer between 0 and n-1. Only for HBS type grids
+- `STATE_MAX_VALUES` : maximum values for each dimension of the continuous part of the state space
+- `STATE_MIN_VALUES` : minimum values for each dimension of the continuous part of the state space
+- `UPPER_LIMIT_IS_NOT_CONSTRAINT` : list of booleans indicating whether the upper limits of each dimension of the continuous part of the state space are constraints or not. true means that exceeding the upper limit is allowed
+- `LOWER_LIMIT_IS_NOT_CONSTRAINT` : list of booleans indicating whether the lower limits of each dimension of the continuous part of the state space are constraints or not. true means that exceeding the lower limit is allowed
+- `SLICE_LEVELS` : list of integers indicating slice levels for the continuous part of the grid, only for hybrid systems
+- `SLICE_DIRECTIONS` : list of integers indicating slice directions for the continuous part of the grid, only for hybrid systems: 1: fixed direction, 0: free direction in the slice
+- `STATE_PERIODIC` : list of booleans indicating whether each dimension of the continuous part of the state space is periodic or not, only for hybrid systems
+- `STATE_GRID_POINTS` : number of grid points per dimension of the continuous part of the state space, only for hybrid systems
 
 ### `GRID_PARAMETERS.HYBRID_DISCRETE_SUBGRID`
 
-- `STATE_DIMENSION` : dimension de la partie discrete de l'espace d'etat
-- `SLICE_LEVELS_DISCRETE` ; liste d'entiers indiquant les niveaux de coupe pour la partie discrete de la grille, uniquement pour les systemes hybrides
-- `SLICE_DIRECTIONS` : liste d'entiers indiquant les directions de coupe pour la partie discrete de la grille, uniquement pour les systemes hybrides : 1: direction fixée, 0: direction libre dans la coupe.
-- `STATE_GRID_POINTS` : nombre de points de grille par dimension de la partie discrete de l'espace d'etat, uniquement pour les systemes hybrides
+- `STATE_DIMENSION` : dimension of the discrete part of the state space
+- `SLICE_LEVELS_DISCRETE` : list of integers indicating slice levels for the discrete part of the grid, only for hybrid systems
+- `SLICE_DIRECTIONS` : list of integers indicating slice directions for the discrete part of the grid, only for hybrid systems: 1: fixed direction, 0: free direction in the slice
+- `STATE_GRID_POINTS` : number of grid points per dimension of the discrete part of the state space, only for hybrid systems
 
 ## `SYSTEM_PARAMETERS`
 
-- `LIPSCHITZ_CONSTANT_COMPUTE_METHOD` : methode de calcul de la constante de Lipschitz du systeme dynamique, parmi les suivantes:
-  - `ANALYTIC` : calcul analytique de la constante de Lipschitz, a partir d'une valeur donnee par l'utilisateur avec la cle `LIPSCHITZ_CONSTANT`
-  - `ANALYTIC_CALC` : calcul semi-analytique de la constante de Lipschitz, a partir de la fonction jacobian donnant la Jacobienne de la dynamique. Cette fonction doit être définie dans le modèle .cpp par l'utilisateur
-  - `NUMERIC` : calcul numerique de la constante de Lipschitz, a partir d'une approximation numerique de la Jacobienne du systeme dynamique
-- `DYN_BOUND_COMPUTE_METHOD` : methode de calcul de la borne sur la dynamique, parmi les suivantes:
-  - `ANALYTIC` : calcul analytique de la borne sur la dynamique, a partir d'une valeur donnee par l'utilisateur avec la cle `DYN_BOUND`
-  - `ANALYTIC_CALC` : calcul semi-analytique de la borne sur la dynamique, a partir de la fonction localDynBounds donnant la Jacobienne de la dynamique. Cette fonction doit être définie dans le modèle .cpp par l'utilisateur
-  - `NUMERIC` : calcul numerique de la borne sur la dynamique, a partir d'une approximation numerique de la Jacobienne du systeme dynamique
-- `LIPSCHITZ_CONSTANT` : valeur de la constante de Lipschitz du systeme dynamique, uniquement si `LIPSCHITZ_CONSTANT_COMPUTE_METHOD` est `ANALYTIC`
-- `DYN_BOUND` : valeur de la borne sur la dynamique, uniquement si `DYN_BOUND_COMPUTE_METHOD` est `ANALYTIC`
-- `DYNAMICS_TYPE` : type de dynamique, parmi les suivantes:
-- 'CC' : dynamique continue en temps et en espace d'etat
-- 'DC' : dynamique discrete en temps et continue en espace d'etat
-- 'DD' : dynamique discrete en temps et en espace d'etat
--  'CH' : dynamique hybride continue en temps, avec une partie continue et une partie discrete de l'espace d'etat
-- 'DH' : dynamique hybride discrete en temps, avec une partie continue et une partie discrete de l'espace d'etat
-- `IS_TIMESTEP_GLOBAL` : booleen indiquant si le pas de temps est global ou non. Si true, le pas de temps est le même pour tous les points de la grille d'etat. Si false, le pas de temps peut varier d'un point de la grille à l'autre, en fonction de la dynamique du systeme
-- `TIME_DISCRETIZATION_SCHEME` : scheme de discretisation temporelle pour les systemes continus en temps, parmi les suivants:
-- 'EL' : Euler explicite
-- 'RK2' : Runge-Kutta d'ordre 2
-- 'RK4' : Runge-Kutta d'ordre 4
-- `TIME_STEP_FACTOR` : facteur de multiplication pour le pas de temps, uniquement pour les systemes continus en temps. 
-- `COST_LIPSCHITZ_CONSTANT` : constante de Lipschitz de la fonction de cout, uniquement pour les systemes continus en temps. Cette constante est utilisee pour le calcul de la borne sur le cout, uniquement pour les systèmes mincro-macro continus en temps.
-- `TIME_HORIZON` : horizon temporel pour les problèmes à horizon de teps fini.
-- `COST_BOUND_CONSTANT` : constante pour le calcul de la borne sur le cout, uniquement pour les systèmes mincro-macro continus en temps. Cette constante est utilisee pour le calcul de la borne sur le cout, uniquement pour les systèmes mincro-macro continus en temps.
+- `LIPSCHITZ_CONSTANT_COMPUTE_METHOD` : method for computing the Lipschitz constant of the dynamical system, among the following:
+  - `ANALYTIC` : analytical computation of the Lipschitz constant, from a value provided by the user with the key `LIPSCHITZ_CONSTANT`
+  - `ANALYTIC_CALC` : semi-analytical computation of the Lipschitz constant, from the Jacobian function providing the Jacobian of the dynamics. This function must be defined in the model .cpp by the user
+  - `NUMERIC` : numerical computation of the Lipschitz constant, from a numerical approximation of the Jacobian of the dynamical system
+- `DYN_BOUND_COMPUTE_METHOD` : method for computing the bound on the dynamics, among the following:
+  - `ANALYTIC` : analytical computation of the bound on the dynamics, from a value provided by the user with the key `DYN_BOUND`
+  - `ANALYTIC_CALC` : semi-analytical computation of the bound on the dynamics, from the localDynBounds function providing the Jacobian of the dynamics. This function must be defined in the model .cpp by the user
+  - `NUMERIC` : numerical computation of the bound on the dynamics, from a numerical approximation of the Jacobian of the dynamical system
+- `LIPSCHITZ_CONSTANT` : value of the Lipschitz constant of the dynamical system, only if `LIPSCHITZ_CONSTANT_COMPUTE_METHOD` is `ANALYTIC`
+- `DYN_BOUND` : value of the bound on the dynamics, only if `DYN_BOUND_COMPUTE_METHOD` is `ANALYTIC`
+- `DYNAMICS_TYPE` : type of dynamics, among the following:
+  - `CC` : continuous time and state space dynamics
+  - `DC` : discrete time and continuous state space dynamics
+  - `DD` : discrete time and state space dynamics
+  - `CH` : hybrid continuous time dynamics, with a continuous and a discrete part of the state space
+  - `DH` : hybrid discrete time dynamics, with a continuous and a discrete part of the state space
+- `IS_TIMESTEP_GLOBAL` : boolean indicating whether the time step is global or not. If true, the time step is the same for all grid points. If false, the time step may vary from one grid point to another, depending on the system dynamics
+- `TIME_DISCRETIZATION_SCHEME` : time discretization scheme for continuous-time systems, among the following:
+  - `EL` : explicit Euler
+  - `RK2` : Runge-Kutta order 2
+  - `RK4` : Runge-Kutta order 4
+- `TIME_STEP_FACTOR` : multiplication factor for the time step, only for continuous-time systems
+- `COST_LIPSCHITZ_CONSTANT` : Lipschitz constant of the cost function, only for continuous-time systems. This constant is used for computing the cost bound, only for continuous-time micro-macro systems
+- `TIME_HORIZON` : time horizon for finite-horizon problems
+- `COST_BOUND_CONSTANT` : constant for computing the cost bound, only for continuous-time micro-macro systems
 
 ## `ALGORITHM_PARAMETERS`
 
-- `COMPUTE_MIN_TIME` : booleen indiquant si la fonction de temps minmal dot être calculée. Seulement pour les problèmes avec cible
-- `GRID_REFINMENTS_NUMBER` : uniquement pour les grilles de type BS . Permet d'utiliser l'option de raffinnement progressifs de la grille. C'est une optimisation de l'algorithme pour de meilleures performances dans certains cas.
-- `COMPUTE_VIABLE_SET : booleen indiquant si l'ensemble viable doit être calculé ou non. Si false, l'ensemble sera rechargé depuis la sauvegarde du dernier calcul. Permet de travailler avec l'ensembvle sans le recalculer ( générer des trajectoires, faire des sauvegardes).
-- `SET_TYPE` : type d'ensemble à calculer, parmi les suivants:
-- 'VIAB' : noyau de viabilité
-- 'CAPT' : bassin de capture
-- 'VIABG' : noyau de viabilité garanti
-- `ITERATION_STOP_LEVEL` : donne la possibilité d'arrêter les itérations en dessous d'un seuil de nombre de points enlevés.
-- `SAVE_SUBLEVEL` : booleen indiquant si les sous-niveaux de l'ensemble viable doivent être sauvegardés ou non. Un sous-niveau correspond à l'ensemble des points qui ont été enlevés à une itération donnée de l'algorithme. Uniquement pour les grilles MM
-- `LEVEL` : niveau de l'ensemble viable à sauvegarder, uniquement pour les grilles de type MM.
-- `SAVE_VIABSET_LIGHT` : booleen indiquant si une version "light" de l'ensemble viable doit être sauvegardée ou non. Cette version "light" ne contient que les points de la griille qui se trouvent dans le noyau de viabilité. 
-- `INTERMEDIATE_SAVINGS` : unquement pour le sgrilles de type BS et dans le cas où les raffinements progressifs de la grille sont activés. Permetd e sauvegarder le noyau pour chaque rafinnement.
-- `SAVE_BOUNDARY` : booleen indiquant si la frontière de l'ensemble viable doit être sauvegardée ou non. 
-- `SAVE_PROJECTION` : booleen indiquant si la projection de l'ensemble viable doit être sauvegardée ou non.
-  - `SAVE_SLICE`: booleen indiquant si une coupe de l'ensemble viable doit être sauvegardée ou non.
-- `SAVE_SLICE_BOUND` : booleen indiquant si la frontière de la coupe de l'ensemble viable doit être sauvegardée ou non. 
-- `PROJECTION_AXIS` : liste d'entiers indiquant les axes de projection pour la sauvegarde de la projection de l'ensemble viable. 
+- `COMPUTE_MIN_TIME` : boolean indicating whether the minimum time function should be computed. Only for problems with a target
+- `GRID_REFINMENTS_NUMBER` : only for BS type grids. Allows using the option of progressive grid refinement. This is an algorithmic optimization for better performance in some cases
+- `COMPUTE_VIABLE_SET` : boolean indicating whether the viable set should be computed or not. If false, the set will be reloaded from the save of the last computation. Allows working with the set without recomputing it (generating trajectories, making saves)
+- `SET_TYPE` : type of set to compute, among the following:
+  - `VIAB` : viability kernel
+  - `CAPT` : capture basin
+  - `VIABG` : guaranteed viability kernel
+- `ITERATION_STOP_LEVEL` : gives the possibility to stop iterations below a threshold of the number of points removed
+- `SAVE_SUBLEVEL` : boolean indicating whether the sublevels of the viable set should be saved or not. A sublevel corresponds to the set of points that were removed at a given iteration of the algorithm. Only for MM grids
+- `LEVEL` : level of the viable set to save, only for MM type grids
+- `SAVE_VIABSET_LIGHT` : boolean indicating whether a "light" version of the viable set should be saved or not. This "light" version contains only the grid points that are in the viability kernel
+- `INTERMEDIATE_SAVINGS` : only for BS type grids and when progressive grid refinements are enabled. Allows saving the kernel for each refinement
+- `SAVE_BOUNDARY` : boolean indicating whether the boundary of the viable set should be saved or not
+- `SAVE_PROJECTION` : boolean indicating whether the projection of the viable set should be saved or not
+- `SAVE_SLICE`: boolean indicating whether a slice of the viable set should be saved or not
+- `SAVE_SLICE_BOUND` : boolean indicating whether the boundary of the viable set slice should be saved or not
+- `PROJECTION_AXIS` : list of integers indicating the projection axes for saving the projection of the viable set 
 
 
 ## `CONTROL_PARAMETERS`
 
-- `CONTROL_DIMENSION` : dimension de l'espace de controle
-- `CONTROL_MAX_VALUES` : valeurs maximales de chaque dimension de l'espace de controle
-- `CONTROL_MIN_VALUES` : valeurs minimales de chaque dimension de l'espace de controle
-  - `CONTROL_GRID_POINTS` : nombre de points de grille par dimension de l'espace de controle.
-- `CONTROL_TYCHASTIC_DIMENSION` : dimension de la partie tychastique de l'espace de controle
-- `CONTROL_TY_MAX_VALUES`: valeurs maximales de chaque dimension de la partie tychastique de l'espace de controle
-  - `CONTROL_TY_MIN_VALUES`: valeurs minimales de chaque dimension de la partie tychastique de l'espace de controle
-  - `CONTROL_TY_GRID_POINTS` : nombre de points de grille par dimension de la partie tychastique de l'espace de controle
-- `CONTROL_HYBRID_TRANSITION_DIMENSION` : dimension de la partie de transition hybride de l'espace de controle, uniquement pour les systemes hybrides
-- `CONTROL_HT_MAX_VALUES`: valeurs maximales de chaque dimension de la partie de transition hybride de l'espace de controle, uniquement pour les systemes hybrides
-- `CONTROL_HT_MIN_VALUES`: valeurs minimales de chaque dimension de la partie de transition hybride de l'espace de controle, uniquement pour les systemes hybrides
-- `CONTROL_HT_GRID_POINTS`: nombre de points de grille par dimension de la partie de transition hybride de l'espace de controle, uniquement pour les systemes hybrides
+- `CONTROL_DIMENSION` : dimension of the control space
+- `CONTROL_MAX_VALUES` : maximum values for each dimension of the control space
+- `CONTROL_MIN_VALUES` : minimum values for each dimension of the control space
+- `CONTROL_GRID_POINTS` : number of grid points per dimension of the control space
+- `CONTROL_TYCHASTIC_DIMENSION` : dimension of the stochastic part of the control space
+- `CONTROL_TY_MAX_VALUES`: maximum values for each dimension of the stochastic part of the control space
+- `CONTROL_TY_MIN_VALUES`: minimum values for each dimension of the stochastic part of the control space
+- `CONTROL_TY_GRID_POINTS` : number of grid points per dimension of the stochastic part of the control space
+- `CONTROL_HYBRID_TRANSITION_DIMENSION` : dimension of the hybrid transition part of the control space, only for hybrid systems
+- `CONTROL_HT_MAX_VALUES`: maximum values for each dimension of the hybrid transition part of the control space, only for hybrid systems
+- `CONTROL_HT_MIN_VALUES`: minimum values for each dimension of the hybrid transition part of the control space, only for hybrid systems
+- `CONTROL_HT_GRID_POINTS`: number of grid points per dimension of the hybrid transition part of the control space, only for hybrid systems
 
 ## `TRAJECTORY_PARAMETERS`
 
-- `DEFAULT_VALUES` : regroupe les parametres par defaut pour les trajectoires, qui peuvent etre utilises pour toutes les trajectoires ou pour une trajectoire specifique
+- `DEFAULT_VALUES` : groups default parameters for trajectories, which can be used for all trajectories or for a specific trajectory
 - `TRAJECTORY_SPECIFIC_VALUES`
 
-### `TRAJECTORY_PARAMETERS` (par trajectoire)
+### `TRAJECTORY_PARAMETERS` (per trajectory)
 
-- `TRAJECTORY_TIME_HORIZON` : horizon temporel pour le calcul de la trajectoire
-  - `TRAJECTORY_TYPE`: type de trajectoire, parmi les suivants:
-  - 'VD' : viable avec contrôle par default ( premier contrôle viable rencontré)
-  - 'VL' : Viable "lourde" : copntrôle contant par morceaux ( constant tant qu'il est viable). Nécessite l'initialisation de contrôle.
-- `INITIAL_POINT` : point initial de la trajectoire, dans l'espace d'etat continu
-- `INITIAL_POINT_DISCRETE` : point initial de la trajectoire, dans l'espace d'etat discrete. Uniquement pour les systemes DD
-- `INITIAL_VALUE` : valeur initiale de la trajectoire, dans l'espace d'etat continu. Permet d'initialiser la trajectoire à une valeur donnée, au lieu d'un point de la grille d'etat. Uniquement pour les systemes MM
-- `INITIAL_VALUE_DISCRETE` :  valeur initiale de la trajectoire, dans l'espace d'etat discrete. Permet d'initialiser la trajectoire à une valeur donnée, au lieu d'un point de la grille d'etat. Uniquement pour les systemes MM DD
-- `INITIAL_CONTROL` : contrôle initial de la trajectoire, dans l'espace de controle continu. Permet d'initialiser la trajectoire à un contrôle donné, au lieu du contrôle viable par défaut. Uniquement pour les trajectoires de type "VL"
-- `REAL_TIME_STEPS_PER_DISCRETE_STEP` : nombre de pas de temps réels par pas de temps discret, uniquement pour les systèmes discrets en temps. 
-- `MAX_ANGLE_RADIANS` : angle maximal en radians pour les trajectoires de type "VL", uniquement pour les systèmes avec un espace de contrôle de dimension 2. Permet de limiter l'angle entre deux contrôles successifs, pour éviter des trajectoires trop "tournantes".
-- `MAX_ANGLE_DEGREES` : angle maximal en degrés pour les trajectoires de type "VL", uniquement pour les systèmes avec un espace de contrôle de dimension 2. Permet de limiter l'angle entre deux contrôles successifs, pour éviter des trajectoires trop "tournantes".
+- `TRAJECTORY_TIME_HORIZON` : time horizon for trajectory computation
+- `TRAJECTORY_TYPE`: type of trajectory, among the following:
+  - `VD` : viable with default control (first viable control encountered)
+  - `VL` : "Heavy" viable: piecewise constant control (constant as long as it is viable). Requires control initialization
+- `INITIAL_POINT` : initial point of the trajectory, in the continuous state space
+- `INITIAL_POINT_DISCRETE` : initial point of the trajectory, in the discrete state space. Only for DD systems
+- `INITIAL_VALUE` : initial value of the trajectory, in the continuous state space. Allows initializing the trajectory to a given value instead of a grid point. Only for MM systems
+- `INITIAL_VALUE_DISCRETE` : initial value of the trajectory, in the discrete state space. Allows initializing the trajectory to a given value instead of a grid point. Only for MM DD systems
+- `INITIAL_CONTROL` : initial control of the trajectory, in the continuous control space. Allows initializing the trajectory to a given control instead of the default viable control. Only for "VL" type trajectories
+- `REAL_TIME_STEPS_PER_DISCRETE_STEP` : number of real time steps per discrete time step, only for discrete-time systems
+- `MAX_ANGLE_RADIANS` : maximum angle in radians for "VL" type trajectories, only for systems with a 2-dimensional control space. Allows limiting the angle between two successive controls to avoid "too turning" trajectories
+- `MAX_ANGLE_DEGREES` : maximum angle in degrees for "VL" type trajectories, only for systems with a 2-dimensional control space. Allows limiting the angle between two successive controls to avoid "too turning" trajectories
 - `SAVE_PICKING_STRATEGY`
 - `ARE_STRATEGIES_GUARANTEED`
 - `SEED`
@@ -148,7 +147,7 @@ Source analysee : `src/ParametersManager.cpp`
 - `DEFAULT_VALUES`
 - `TYCHE_SPECIFIC_VALUES`
 
-### `TRAJECTORY_PARAMETERS[*].TYCHE_PARAMETERS` (par entree)
+### `TRAJECTORY_PARAMETERS[*].TYCHE_PARAMETERS` (per entry)
 
 - `TYCHE_DISTRIBUTION`
 - `CONSTANT_TYCHE_VALUE`
@@ -156,7 +155,7 @@ Source analysee : `src/ParametersManager.cpp`
 
 ## `MODEL_PARAMETERS`
 
-- Clefs libres (non fixees dans `ParametersManager`):
-  - les noms de parametres sont dynamiques
-  - les valeurs peuvent etre scalaires ou listes
+- Free keys (not fixed in `ParametersManager`):
+  - Parameter names are dynamic
+  - Values can be scalars or lists
 
